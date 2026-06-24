@@ -28,16 +28,20 @@ We classify tweets into three mutually exclusive categories:
        *   "No way that's a penalty... VAR is ruining the game."
 
 ## Data Collection
-*   **Source & Labeling Process:** The dataset consists of 233 synthetic tweets mimicking World Cup Twitter discourse, collected and annotated to simulate public posts during matches. They were labeled according to the taxonomy defined in the `planning.md`.
-*   **Label Distribution:** (Wait for exact numbers or assume relatively even split based on 233 total rows).
+*   **Source & Labeling Process:** The dataset consists of 231 synthetic tweets mimicking World Cup Twitter discourse, collected and annotated to simulate public posts during matches. They were labeled according to the taxonomy defined in the `planning.md`.
+*   **Label Distribution:**
+    *   `reaction`: 78 (33.8%)
+    *   `analysis`: 77 (33.3%)
+    *   `hot_take`: 76 (32.9%)
+    *   *Note: No single label accounts for more than 70% of the dataset, ensuring a perfectly balanced distribution.*
 *   **Difficult-to-Label Examples:**
     1.  *"Ronaldo is finished. 0 shots on target against Morocco proves he shouldn't be starting anymore."* -> Decided `hot_take` because it cites a narrow stat solely to make an absolute, sweeping assertion without actual tactical analysis.
     2.  *"It's obviously rigged for them to win the tournament."* -> Decided `hot_take`. It sounds like a reaction to an event but it makes a bold conspiratorial claim without evidence.
-    3.  *(To be filled during analysis if there are other edge cases)*
+    3.  *"Aboubakar getting a red card for celebrating is stupid."* -> Decided `reaction` because it's an immediate emotional response to an on-pitch event. Even though it contains an opinion, there is no sweeping claim about a player's skill or a team's tactic.
 
 ## Fine-Tuning Approach
 *   **Base Model:** `distilbert-base-uncased`
-*   **Training Setup:** Using Google Colab T4 GPU to fine-tune the model with the `transformers` and `datasets` libraries.
+*   **Training Setup:** Run locally in an Anaconda Python environment equipped with PyTorch and `accelerate`.
 *   **Hyperparameters:** 3 epochs, learning rate `2e-5`, batch size `16`. These standard defaults are used to prevent overfitting on the small dataset of 233 examples.
 
 ## Baseline
